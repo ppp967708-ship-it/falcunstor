@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر النخبة الإلكتروني</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🛍️ متجر النخبة</h1>
+        <div class="header-actions">
+            <button class="add-product-btn" onclick="toggleAddModal()">+ إضافة بضاعة</button>
+            <button id="cart-btn" onclick="toggleCart()">
+                السلة (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- شريط البحث والتصنيفات -->
+    <section class="controls-bar">
+        <input type="text" id="search-input" placeholder="ابحث عن منتج..." onkeyup="filterProducts()">
+        
+        <div class="categories">
+            <button class="cat-btn active" onclick="setCategory('الكل', this)">الكل</button>
+            <button class="cat-btn" onclick="setCategory('إلكترونيات', this)">إلكترونيات</button>
+            <button class="cat-btn" onclick="setCategory('ملابس', this)">ملابس</button>
+            <button class="cat-btn" onclick="setCategory('إكسسوارات', this)">إكسسوارات</button>
+        </div>
+    </section>
+
+    <main>
+        <div id="products-container" class="products-grid">
+            <!-- البضائع ستظهر هنا -->
+        </div>
+    </main>
+
+    <!-- نافذة إضافة بضاعة جديدة -->
+    <div id="add-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleAddModal()">&times;</span>
+            <h2>إضافة بضاعة جديدة</h2>
+            <form id="add-product-form" onsubmit="addNewProduct(event)">
+                <input type="text" id="prod-name" placeholder="اسم المنتج" required>
+                <input type="number" id="prod-price" placeholder="السعر (بالريال)" required>
+                <select id="prod-category">
+                    <option value="إلكترونيات">إلكترونيات</option>
+                    <option value="ملابس">ملابس</option>
+                    <option value="إكسسوارات">إكسسوارات</option>
+                </select>
+                <input type="text" id="prod-icon" placeholder="أيقونة إيموجي (مثال: 📱 أو 👕)" required>
+                <button type="submit" class="checkout-btn" style="width: 100%;">حفظ المنتج</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة سلة المشتريات -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>سلة المشتريات</h2>
+            <ul id="cart-items"></ul>
+            <div class="cart-footer">
+                <p>الإجمالي: <strong id="total-price">0</strong> ريال</p>
+                <button class="checkout-btn" onclick="checkout()">إتمام الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="render.js"></script>
+</body>
+</html>
